@@ -1,0 +1,15 @@
+[Unit]
+Description=Avito Gmail to Telegram notifier
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/avito_notifications
+EnvironmentFile=/opt/avito_notifications/.env
+ExecStart=/opt/avito_notifications/.venv/bin/python /opt/avito_notifications/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
